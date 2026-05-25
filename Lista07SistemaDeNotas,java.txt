@@ -1,0 +1,82 @@
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Scanner;
+
+public class SistemaNotas {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        ArrayList<Double> notas = new ArrayList<>();
+
+        double nota;
+
+        // Entrada de dados
+        do {
+            System.out.print("Digite uma nota (-1 para sair): ");
+            nota = sc.nextDouble();
+
+            if (nota != -1) {
+                notas.add(nota);
+            }
+
+        } while (nota != -1);
+
+        // Quantidade
+        System.out.println("\nQuantidade de valores lidos: " + notas.size());
+
+        // Ordem informada
+        System.out.println("\nValores informados:");
+        for (Double n : notas) {
+            System.out.print(n + " ");
+        }
+
+        // Ordem inversa
+        System.out.println("\n\nValores na ordem inversa:");
+        Collections.reverse(notas);
+
+        for (Double n : notas) {
+            System.out.println(n);
+        }
+
+        // Soma
+        double soma = 0;
+
+        for (Double n : notas) {
+            soma += n;
+        }
+
+        System.out.println("\nSoma dos valores: " + soma);
+
+        // Média
+        double media = soma / notas.size();
+
+        System.out.println("Média dos valores: " + media);
+
+        // Acima da média
+        int acimaMedia = 0;
+
+        for (Double n : notas) {
+            if (n > media) {
+                acimaMedia++;
+            }
+        }
+
+        System.out.println("Quantidade acima da média: " + acimaMedia);
+
+        // Abaixo de 7
+        int abaixoSete = 0;
+
+        for (Double n : notas) {
+            if (n < 7) {
+                abaixoSete++;
+            }
+        }
+
+        System.out.println("Quantidade abaixo de 7: " + abaixoSete);
+
+        System.out.println("\nPrograma encerrado.");
+
+        sc.close();
+    }
+}
